@@ -19,7 +19,7 @@ htmlcov/
 .tox/
 .allure/
 allure-results/
-allure-report/
+#  allure-report/
 
 # IDE
 .vscode/
