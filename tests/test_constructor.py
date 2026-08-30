@@ -24,9 +24,9 @@ class TestNavigation:
             main_page = MainPage(driver)
             main_page.wait.until(lambda d: "/" in d.current_url and "account" not in d.current_url)
         
-        with allure.step("Проверить, что открылась главная страница"):
-            main_page = MainPage(driver)
-            is_visible = main_page.is_element_visible(main_page.locators.CHECKOUT_BUTTON)
+        # Проверка БЕЗ обёртки в with allure.step
+        main_page = MainPage(driver)
+        is_visible = main_page.is_element_visible(main_page.locators.CHECKOUT_BUTTON)
         
         assert is_visible, "Не удалось перейти в конструктор"
     
@@ -43,10 +43,10 @@ class TestNavigation:
             order_feed_page = OrderFeedPage(driver)
             order_feed_page.go_to_constructor_from_feed()
         
-        with allure.step("Проверить, что открылась главная страница"):
-            main_page = MainPage(driver)
-            main_page.wait.until(lambda d: "/" in d.current_url and "feed" not in d.current_url)
-            is_visible = main_page.is_element_visible(main_page.locators.CHECKOUT_BUTTON)
+        # Проверка БЕЗ обёртки в with allure.step
+        main_page = MainPage(driver)
+        main_page.wait.until(lambda d: "/" in d.current_url and "feed" not in d.current_url)
+        is_visible = main_page.is_element_visible(main_page.locators.CHECKOUT_BUTTON)
         
         assert is_visible, "Не удалось перейти в конструктор"
     
@@ -63,10 +63,10 @@ class TestNavigation:
             profile_page = ProfilePage(driver)
             profile_page.go_to_order_feed_from_profile()
         
-        with allure.step("Проверить, что открылась лента заказов"):
-            order_feed_page = OrderFeedPage(driver)
-            order_feed_page.wait.until(lambda d: "/feed" in d.current_url)
-            is_visible = order_feed_page.is_element_visible(order_feed_page.locators.FEED_TITLE)
+        # Проверка БЕЗ обёртки в with allure.step
+        order_feed_page = OrderFeedPage(driver)
+        order_feed_page.wait.until(lambda d: "/feed" in d.current_url)
+        is_visible = order_feed_page.is_element_visible(order_feed_page.locators.FEED_TITLE)
         
         assert is_visible, "Не удалось перейти в ленту заказов"
     
@@ -78,9 +78,9 @@ class TestNavigation:
             main_page = MainPage(driver)
             main_page.go_to_order_feed()
         
-        with allure.step("Проверить, что открылась лента заказов"):
-            order_feed_page = OrderFeedPage(driver)
-            order_feed_page.wait.until(lambda d: "/feed" in d.current_url)
-            is_visible = order_feed_page.is_element_visible(order_feed_page.locators.FEED_TITLE)
+        # Проверка БЕЗ обёртки в with allure.step
+        order_feed_page = OrderFeedPage(driver)
+        order_feed_page.wait.until(lambda d: "/feed" in d.current_url)
+        is_visible = order_feed_page.is_element_visible(order_feed_page.locators.FEED_TITLE)
         
         assert is_visible, "Не удалось перейти в ленту заказов"

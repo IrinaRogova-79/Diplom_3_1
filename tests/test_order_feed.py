@@ -44,8 +44,8 @@ class TestOrderFeed:
             order_feed_page = OrderFeedPage(driver)
             new_total = order_feed_page.get_total_orders_count()
         
-        with allure.step("Проверить, что счетчик увеличился"):
-            is_increased = new_total > initial_total
+        # Проверка БЕЗ обёртки в with allure.step
+        is_increased = new_total > initial_total
         
         assert is_increased, "Счетчик 'Выполнено за всё время' не увеличился"
     
@@ -81,8 +81,8 @@ class TestOrderFeed:
             order_feed_page = OrderFeedPage(driver)
             new_today = order_feed_page.get_today_orders_count()
         
-        with allure.step("Проверить, что счетчик увеличился"):
-            is_increased = new_today > initial_today
+        # Проверка БЕЗ обёртки в with allure.step
+        is_increased = new_today > initial_today
         
         assert is_increased, "Счетчик 'Выполнено за сегодня' не увеличился"
     
@@ -134,4 +134,5 @@ class TestOrderFeed:
             history_elements = driver.find_elements(By.XPATH, "//div[contains(@class, 'OrderHistory_order')]")
             has_orders = len(history_elements) > 0
         
+        # Проверка БЕЗ обёртки в with allure.step
         assert has_orders, "В истории нет заказов"
