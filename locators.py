@@ -78,3 +78,37 @@ class OrderModalLocators:
     
     # Overlay (затемненная область)
     OVERLAY = (By.XPATH, "//div[contains(@class, 'Modal_modal_overlay__x2ZCr')]")
+
+    # ========== НОВЫЕ ЛОКАТОРЫ ДЛЯ ТЕСТОВ ==========
+
+class OrderModalLocators:
+    """Локаторы для модального окна заказа"""
+    # Открытое модальное окно заказа
+    MODAL = (By.XPATH, "//section[contains(@class, 'Modal_modal_opened')]")
+    
+    # Крестик - ищем внутри открытого модального окна заказа
+    CLOSE_BUTTON = (By.XPATH, "//section[contains(@class, 'Modal_modal_opened')]//button//*[name()='path']")
+    
+    # Номер заказа в модальном окне
+    ORDER_NUMBER = (By.XPATH, "//section[contains(@class, 'Modal_modal_opened')]//h2[contains(@class, 'text_type_digits-large')]")
+    
+    # Overlay (затемненная область)
+    OVERLAY = (By.XPATH, "//div[contains(@class, 'Modal_modal_overlay__x2ZCr')]")
+
+
+class OrderHistoryLocators:
+    """Локаторы для истории заказов"""
+    # Элементы истории заказов
+    HISTORY_ORDERS = (By.XPATH, "//div[contains(@class, 'OrderHistory_order')]")
+
+
+class CheckoutLocators:
+    """Локаторы для оформления заказа"""
+    # Кнопка "Оформить заказ"
+    CHECKOUT_BUTTON = (By.XPATH, "//button[text()='Оформить заказ']")
+    
+    # Модальное окно заказа (открытое)
+    ORDER_MODAL = (By.XPATH, "//section[contains(@class, 'Modal_modal_opened')]")
+    
+    # Номер заказа в модальном окне
+    ORDER_NUMBER_IN_MODAL = (By.XPATH, "//section[contains(@class, 'Modal_modal_opened')]//h2[contains(@class, 'text_type_digits-large')]")

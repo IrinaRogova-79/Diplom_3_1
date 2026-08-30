@@ -130,3 +130,39 @@ class BasePage:
     @allure.step("Найти дочерние элементы")
     def find_child_elements(self, parent, locator):
         return parent.find_elements(*locator)
+
+        # ========== НОВЫЕ МЕТОДЫ ДЛЯ РАБОТЫ С ЗАКАЗАМИ ==========
+
+    @allure.step("Дождаться видимости модального окна заказа")
+    def wait_for_order_modal(self):
+        """Ожидать появления модального окна заказа"""
+        from locators import OrderModalLocators
+        return self.wait.until(EC.visibility_of_element_located(OrderModalLocators.MODAL))
+
+    @allure.step("Получить номер заказа из модального окна")
+    def get_order_number_from_modal(self):
+        """Получить номер заказа из модального окна"""
+        from locators import OrderModalLocators
+        element = self.wait.until(EC.visibility_of_element_located(OrderModalLocators.ORDER_NUMBER))
+        return element.text
+
+    @allure.step("Дождаться появления заказов в истории")
+    def wait_for_history_orders(self, timeout=20):
+        """Ожидать появления заказов в истории"""
+        from locators import OrderHistoryLocators
+        wait = WebDriverWait(self.driver, timeout)
+        return wait.until(EC.presence_of_all_elements_located(OrderHistoryLocators.HISTORY_ORDERS))
+
+    @allure.step("Получить количество заказов в истории")
+    def get_history_orders_count(self):
+        """Получить количество заказов в истории"""
+        from locators import OrderHistoryLocators
+        elements = self.find_elements(OrderHistoryLocators.HISTORY_ORDERS)
+        return len(elements)
+
+    @allure.step("Нажать кнопку 'Оформить заказ'")
+    def click_checkout_button(self):
+        """Нажать кнопку 'Оформить заказ'"""
+        from locators import CheckoutLocators
+        button = self.wait.until(EC.element_to_be_clickable(CheckoutLocators.CHECKOUT_BUTTON))
+        self.execute_script("arguments[0].click();", button)

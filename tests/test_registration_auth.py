@@ -12,7 +12,6 @@ class TestRegistrationAndAuth:
     def test_registration_and_auth(self, driver, user_data):
         login_user(driver, user_data)
         
-        # Проверка БЕЗ обёртки в with allure.step
         main_page = MainPage(driver)
         is_visible = main_page.is_element_visible(main_page.locators.PROFILE_BUTTON)
         
@@ -26,7 +25,6 @@ class TestRegistrationAndAuth:
             main_page = MainPage(driver)
             main_page.go_to_profile()
         
-        # Проверка БЕЗ обёртки в with allure.step
         main_page.wait.until(lambda d: "account" in d.current_url)
         is_profile = "account" in driver.current_url
         

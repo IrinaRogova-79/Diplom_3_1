@@ -214,3 +214,45 @@ class MainPage(BasePage):
                 });
             """)
             self.wait.until(lambda d: len(self.find_elements_by_xpath("//section[contains(@class, 'Modal_modal_opened')]")) == 0)
+
+            # ========== НОВЫЕ МЕТОДЫ ДЛЯ СОЗДАНИЯ ЗАКАЗА ==========
+
+    @allure.step("Создать заказ с булкой, соусом и начинкой")
+    def create_full_order(self):
+        """Создать заказ: булка + соус + начинка"""
+        self.add_bun_to_order()
+        self.add_sauce_to_order()
+        self.add_filling_to_order()
+
+    @allure.step("Оформить заказ и получить номер")
+    def create_order_and_get_number(self):
+        """Оформить заказ и вернуть номер заказа из модального окна"""
+        self.create_full_order()
+        
+        # Нажать кнопку "Оформить заказ"
+        self.click_checkout_button()
+        
+        # Дождаться появления модального окна
+        self.wait_for_order_modal()
+        
+        # Получить номер заказа
+        order_number = self.get_order_number_from_modal()
+        
+        # Закрыть модальное окно
+        self.close_order_modal()
+        self.open_main_page()
+        
+        return order_number
+
+    @allure.step("Проверить, что кнопка 'Оформить заказ' активна")
+    def is_checkout_button_enabled(self):
+        """Проверить, что кнопка 'Оформить заказ' активна"""
+        from locators import CheckoutLocators
+        button = self.find_element(CheckoutLocators.CHECKOUT_BUTTON)
+        return button.is_enabled()
+
+    @allure.step("Дождаться появления кнопки 'Оформить заказ'")
+    def wait_for_checkout_button(self):
+        """Ожидать появления кнопки 'Оформить заказ'"""
+        from locators import CheckoutLocators
+        self.wait.until(EC.visibility_of_element_located(CheckoutLocators.CHECKOUT_BUTTON))

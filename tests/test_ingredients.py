@@ -20,7 +20,6 @@ class TestIngredients:
             main_page = MainPage(driver)
             main_page.click_ingredient_by_type(ingredient_type)
         
-        # Проверка БЕЗ обёртки в with allure.step
         modal = IngredientModal(driver)
         is_open = modal.is_modal_open()
         
@@ -34,7 +33,6 @@ class TestIngredients:
             main_page = MainPage(driver)
             main_page.click_bun_ingredient()
         
-        # Проверка, что модальное окно открылось (БЕЗ обёртки)
         modal = IngredientModal(driver)
         is_open = modal.is_modal_open()
         
@@ -43,7 +41,6 @@ class TestIngredients:
         with allure.step("Закрыть модальное окно через крестик"):
             modal.close_modal()
         
-        # Проверка, что модальное окно закрылось (БЕЗ обёртки)
         is_closed = modal.is_modal_closed()
         
         assert is_closed, "Модальное окно не закрылось"
@@ -57,7 +54,7 @@ class TestIngredients:
         login_user(driver, existing_user)
         
         main_page = MainPage(driver)
-        main_page.wait.until(lambda d: len(d.find_elements(By.XPATH, "//button[text()='Оформить заказ']")) > 0)
+        main_page.wait_for_checkout_button()
         
         main_page.add_bun_to_order()
         
@@ -71,7 +68,6 @@ class TestIngredients:
         with allure.step(f"Получить новое значение счетчика для {ingredient_type}"):
             new_count = main_page.get_ingredient_counter(ingredient_index)
         
-        # Проверка БЕЗ обёртки в with allure.step
         is_increased = new_count > initial_count
         
         assert is_increased, f"Счетчик для {ingredient_type} не увеличился"
